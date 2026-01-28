@@ -1,0 +1,280 @@
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    body {
+      background: #f7f4ee;
+      color: #000;
+      scroll-behavior: smooth;
+    }
+
+    /* ANIMATION BASE */
+    section {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: 1s ease;
+    }
+
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* FLOAT TITLE */
+    @keyframes float {
+      0% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-12px)
+      }
+
+      100% {
+        transform: translateY(0)
+      }
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 20px;
+      right: 40px;
+      z-index: 100;
+    }
+
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: #000;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0%;
+      height: 2px;
+      background: #000;
+      transition: 0.4s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* SECTION */
+    section {
+      min-height: 100vh;
+      padding: 80px 10%;
+      display: grid;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .section-title {
+      font-size: 32px;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 40px;
+      text-align: center;
+      width: 100%;
+    }
+
+    /* HOME */
+    #home {
+      position: relative
+    }
+
+    .title {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      animation: float 5s infinite ease-in-out
+    }
+
+    .initial {
+      font-family: 'Great Vibes', cursive;
+      font-size: 200px;
+      position: absolute;
+      left: -180px;
+      top: -90px;
+      opacity: 0.2;
+    }
+
+    .portfolio {
+      font-family: 'Playfair Display', serif;
+      font-size: 68px;
+      letter-spacing: 3px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      letter-spacing: 5px;
+    }
+
+    .name {
+      position: absolute;
+      bottom: 40px;
+      width: 100%;
+      font-size: 14px;
+      letter-spacing: 2px;
+      opacity: 0;
+      animation: fadeIn 2s forwards 1.5s;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1
+      }
+    }
+
+    /* ABOUT */
+    #about {
+      background: #fff
+    }
+
+    #about p {
+      max-width: 800px;
+      line-height: 1.8;
+    }
+
+    /* SKILLS */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      width: 80%
+    }
+    .skill-title {
+      margin-top: 20px;
+      position: absolute;
+      top: 80px;
+    }
+    .skill {
+      padding: 60px 0;
+      width: 100%;
+      background: #fff;
+      font-size: 14px;
+      transition: 0.4s;
+    }
+
+    .skill:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .1);
+    }
+
+    /* PROJECTS */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      width: 90%;
+      margin-bottom: 60px;
+    }
+
+    .project {
+      background: #fff;
+      padding: 25px;
+      text-align: left;
+      transition: 0.4s;
+    }
+
+    .project:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, .15);
+    }
+
+    .project h3 {
+      margin-bottom: 10px
+    }
+
+    /* CERTIFICATIONS */
+    .certifications {
+      display: flex;
+        gap: 20px;
+    }
+
+    .certif {
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+
+    .doc-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: #007bff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .doc-link:hover {
+      text-decoration: underline;
+    }
+
+    /* CONTACT */
+    #contact p {
+      font-size: 16px
+    }
+    .contact{
+      position: absolute;
+    }
+
+    #skills {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+    }
+    #projects {
+       display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+    }
+    #projects-title {
+      margin-top: 80px;
+      margin-bottom: 50px;
+    }
+    #certifications {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+    }
+    #certifications-title {
+      margin-top: 80px;
+      margin-bottom: 50px;
+    }
+    
+    #skills-title {
+      display: flex;
+      width: 100%;
+      height: 14%;
+      justify-content: center;
+      text-align: center;
+      margin-top: 80px;
+      margin-bottom: 50px;
+    }
+
+    @media(max-width:768px) {
+      .initial {
+        font-size: 120px;
+        left: -100px;
+        top: -60px
+      }
+
+      .portfolio {
+        font-size: 42px
+      }
+    }
